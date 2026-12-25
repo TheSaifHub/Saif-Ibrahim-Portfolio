@@ -1,73 +1,44 @@
-# 👨‍💻 Saif Ibrahim - Data Scientist & Analyst Portfolio
+# Saif Ibrahim, portfolio
 
-![Portfolio Screenshot](overview-img.png)
+Next.js (App Router), React, TypeScript, GSAP, Lenis, three.js and matter-js. It builds to a fully static site.
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](http://saifibrahim.netlify.app/)
-[![YouTube](https://img.shields.io/badge/YouTube-NextGen%20Ai%20Hub-red)](https://www.youtube.com/@NextGenAiHub-i8y)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Saif%20Ibrahim-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/saif-ibrahim-tech/)
-[![GitHub](https://img.shields.io/badge/GitHub-TheSaifHub-181717?logo=github&logoColor=white)](https://github.com/TheSaifHub)
-[![Instagram](https://img.shields.io/badge/Instagram-nextgen.saif-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/nextgen.saif/)
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in /out
+```
 
-> **"Turning raw data into actionable intelligence."**
+## Where things are
 
-## 📖 About The Project
+- `app/page.tsx`: homepage. Case studies are in `app/dawat`, `app/ripwatch` and `app/stock-ai-analyst`
+- `components/home/HeroStage.tsx`: the hero and the statement it shrinks into. `HeroDots.tsx` draws the dots (three.js)
+- `components/home/DawatScene.tsx`: the pinned Dawat scene
+- `components/home/RipScene.tsx`, `StockScene.tsx`: the pinned RipWatch and Stock AI Analyst scenes
+- `components/home/SmallWorks.tsx`, `HowStack.tsx`, `Timeline.tsx`: smaller projects, how I work, experience
+- `components/home/SkillPit.tsx`: the falling skill tags (matter-js), adapted from React Bits
+- `components/home/EmailButtons.tsx`: the email and copy buttons. `components/Magnet.tsx` is adapted from React Bits
+- `components/home/Intro.tsx`: the name shown once per session. The script that switches it on is in `app/layout.tsx`
+- `components/CaseStudy.tsx`: the shared parts of the case studies
+- `components/Nav.tsx`: the floating pill and the phone menu
+- `components/ScrollReveal.tsx`: adapted from React Bits
+- `lib/motion.ts`: GSAP setup and scroll helpers. `LITE` is the width below which phones get lighter effects
+- `lib/turns.ts`: lets only one canvas, video or physics scene run at a time
+- `components/Film.tsx`: project video player
+- `components/MarketDots.tsx`: interactive SENSEX chart
+- `lib/site.ts`: email, phone, profile links and the resume link
+- `app/globals.css`: all styles, with the colours at the top
+- `public/video`, `public/img`: videos and images
 
-This is my personal portfolio website designed to showcase my journey as a **Data Analyst** and **Aspiring Data Scientist**. It serves as a central hub for my technical projects, professional resume, skills, and content creation work.
+## Add your resume
 
-The site is built with a **mobile-first** approach, ensuring it looks great on all devices, and hosts my contact forms using **Netlify's** serverless form handling.
+Save the PDF in `public`, for example `public/saif-ibrahim-resume.pdf`, then set `resume: "/saif-ibrahim-resume.pdf"` in `lib/site.ts`. The download button appears by itself.
 
-### 🌟 Key Features
-* **Responsive Design:** Fully adaptive UI for Desktop, Tablet, and Mobile.
-* **Dynamic Components:** Header and Footer are loaded dynamically using JavaScript to maintain clean code.
-* **Netlify Forms:** Contact form integrated directly with Netlify (No PHP backend required).
-* **Project Showcase:** Dedicated section for Data Science, ML, and SQL projects.
-* **Interactive UI:** Smooth scrolling and animations using AOS (Animate On Scroll).
+## Deploy
 
-## 🛠️ Tech Stack
+Netlify reads `netlify.toml`: build command `npm run build`, publish folder `out`. The contact form uses Netlify Forms and is registered by `public/__forms.html`.
 
-* **Frontend:** HTML5, CSS3, JavaScript (ES6)
-* **Styling:** Bootstrap 5, Custom CSS
-* **Icons:** Bootstrap Icons
-* **Hosting:** Netlify
-* **Version Control:** Git & GitHub
+Fonts: Gasoek One and Schibsted Grotesk, SIL Open Font License, both included in `app/fonts`.
 
-## 🚀 How to Run Locally
+## Your portrait
 
-Since this project uses JavaScript `fetch` to load the header/footer, you cannot simply open the `index.html` file. You must run a local server.
-
-## 🚀 How to Run On Server
-
-Since this project uses JavaScript to dynamically load the header and footer, you cannot simply open `index.html` by double-clicking it (browsers block local file requests for security). You must use a local server.
-
-### Open UI (Recommended)
-1.  Open the project folder in **Visual Studio Code**.
-2.  Install the **[Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)** extension.
-3.  Right-click on `index.html`.
-4.  Select **"Open with Live Server"**.
-
-## 📬 Contact Me
-
-I am currently open to roles in **Data Analytics**, **Machine Learning**, and **Python Development**.
-
-* **Email:** [saifibrahim.up@gmail.com](mailto:saifibrahim.up@gmail.com)
-* **LinkedIn:** [Saif Ibrahim](https://www.linkedin.com/in/saif-ibrahim-tech/)
-* **YouTube:** [NextGen Ai Hub](https://www.youtube.com/@NextGenAiHub-i8y)
-* **Portfolio:** [saif-tech-portfolio.netlify.app](https://saifibrahim.netlify.app/)
-
-## 📂 Project Structure
-
-```text
-├── assets/
-│   ├── css/        # Main stylesheets
-│   ├── img/        # Profile photos and project screenshots
-│   ├── js/         # Main JavaScript logic
-│   └── vendor/     # Third-party libraries (AOS, Bootstrap, etc.)
-├── index.html      # Homepage
-├── about.html      # About Me & Resume
-├── portfolio.html  # Data Science Projects
-├── contact.html    # Contact Form (Netlify connected)
-├── header.html     # Reusable Header Component
-└── README.md       # Documentation
-
-
-© 2025 Saif Ibrahim. All Rights Reserved.
+The untouched original is in `source-images`, which is not published or committed. The site uses the transparent cutouts `public/img/saif-portrait-*.webp`.
